@@ -1,0 +1,19 @@
+name: n8n-stack
+
+include:
+  - services/database.yml
+  - services/n8n.yml
+  - services/traefik.yml
+
+networks:
+  frontend:
+    driver: bridge
+    name: n8n_frontend
+  backend:
+    driver: bridge
+    name: n8n_backend
+
+volumes:
+  n8n_db_data:
+  n8n_app_data:
+  traefik_data:
